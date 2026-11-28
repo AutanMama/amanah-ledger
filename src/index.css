@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* Dark mode follows the "dark" class on <html>, set by the theme toggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Brand tokens from BRAND.md. Components use these names only, never raw
+  colours, so light and dark stay in step.
+*/
+@theme {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-laterite: var(--laterite);
+  --color-on-laterite: var(--on-laterite);
+  --color-clay: #d9b48a;
+  --color-kohl: #1d1a17;
+  --color-limewash: #f6f5f1;
+  --color-approved: var(--approved);
+  --color-rejected: var(--rejected);
+  --color-pending: var(--pending);
+
+  --font-sans: "Familjen Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+  --font-arabic: "Amiri", serif;
+
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-panel: 14px;
+
+  --shadow-float: 0 18px 40px -24px rgb(29 26 23 / 0.45);
+}
+
+:root {
+  --page: #f6f5f1;
+  --card: #ffffff;
+  --sunk: #eeeae3;
+  --line: #e1dbd1;
+  --ink: #1d1a17;
+  --muted: #5e5750;
+  --laterite: #a3472a;
+  --on-laterite: #ffffff;
+  --approved: #2f6b4f;
+  --rejected: #b4232c;
+  --pending: #8a5a00;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #14110f;
+  --card: #1d1916;
+  --sunk: #26211d;
+  --line: #352e28;
+  --ink: #f3efe8;
+  --muted: #b3aaa0;
+  --laterite: #e07a55;
+  --on-laterite: #1d1a17;
+  --approved: #6cbf92;
+  --rejected: #f08a82;
+  --pending: #e2b04a;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--laterite);
+    color: var(--on-laterite);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--laterite);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Small uppercase label for eyebrows and column heads. */
+  .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  /* Amounts, reference numbers and dates in tables. */
+  .figure {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .arabic {
+    font-family: var(--font-arabic);
+    direction: rtl;
+  }
+
+  /* Text fields share one look across every form. */
+  .field {
+    width: 100%;
+    height: 44px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--line);
+    background: var(--card);
+    padding: 0 12px;
+    color: var(--ink);
+  }
+  .field:focus {
+    outline: 2px solid var(--laterite);
+    outline-offset: -1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
