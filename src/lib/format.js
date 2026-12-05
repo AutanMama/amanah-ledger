@@ -22,6 +22,7 @@ export function day(iso, lang = "en") {
   });
 }
 
+
 export function dateTime(iso) {
   return new Date(iso).toLocaleString("en-GB", {
     day: "numeric",
@@ -39,4 +40,9 @@ const MONTHS = {
 export function monthName(key, lang = "en") {
   const [year, month] = key.split("-");
   return `${MONTHS[lang][Number(month) - 1]} ${year}`;
+}
+
+// Spelled out with our own month names, since browsers don't all know Hausa ones.
+export function fullDate(date, lang = "en") {
+  return `${date.getDate()} ${MONTHS[lang][date.getMonth()]} ${date.getFullYear()}`;
 }

@@ -5,6 +5,7 @@ A mosque's money, in the open. Amanah gives the jama'a a public ledger of every 
 ## What it does
 
 - **Public ledger** (no login): totals, fund appeals with progress, and every entry by month with its receipt and signatures. English and Hausa.
+- **Monthly statements:** each month in the ledger has a statement page with the opening balance, money in and out by fund, the closing balance and every entry, plus signature lines. It prints cleanly (or saves as a PDF) for the mosque notice board.
 - **Two signatures for money out:** expenses above ₦50,000 are held as pending until a committee member approves or rejects them. Nobody can approve an entry they recorded, and a rejection needs a reason that is shown publicly.
 - **Roles:** treasurer and secretary record; committee members approve; the chairman can do both, never on his own entries.
 - **Audit trail:** every recording and decision, with name, role and time.

@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { FileText } from "lucide-react";
 import { funds, mosque } from "../data/seed";
 import { money, monthName } from "../lib/format";
 import { fill } from "../lib/i18n";
@@ -155,7 +157,15 @@ export default function Ledger() {
             return (
               <div key={key} className="mt-8">
                 <div className="mb-2 flex items-baseline justify-between gap-4 px-1">
-                  <h3 className="text-lg font-semibold">{monthName(key, lang)}</h3>
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h3 className="text-lg font-semibold">{monthName(key, lang)}</h3>
+                    <Link
+                      to={`/statement/${key}`}
+                      className="inline-flex items-center gap-1 text-sm font-medium text-laterite underline-offset-4 hover:underline"
+                    >
+                      <FileText className="size-3.5" aria-hidden /> {t.statementLink}
+                    </Link>
+                  </div>
                   <p className="figure text-sm text-muted">
                     <span className="text-approved">+{money(m.in)}</span> · −{money(m.out)}
                   </p>

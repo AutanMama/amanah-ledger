@@ -135,6 +135,27 @@
   }
 }
 
+/* Statements are printed for the notice board: always light, on white paper. */
+@media print {
+  :root,
+  .dark {
+    --page: #ffffff;
+    --card: #ffffff;
+    --sunk: #eeeae3;
+    --line: #d6cfc4;
+    --ink: #1d1a17;
+    --muted: #5e5750;
+    --laterite: #a3472a;
+    --approved: #2f6b4f;
+    --rejected: #b4232c;
+    --pending: #8a5a00;
+    color-scheme: light;
+  }
+  @page {
+    margin: 16mm;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

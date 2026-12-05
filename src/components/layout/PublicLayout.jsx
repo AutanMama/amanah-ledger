@@ -14,7 +14,7 @@ export default function PublicLayout() {
   const { t } = usePrefs();
   return (
     <div className="flex min-h-svh flex-col">
-      <header className="sticky top-0 z-40 border-b border-line bg-page/90 px-5 backdrop-blur md:px-8">
+      <header className="sticky top-0 z-40 print:hidden border-b border-line bg-page/90 px-5 backdrop-blur md:px-8">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4">
           <Link to="/" aria-label="Amanah, public ledger">
             <Wordmark />
@@ -55,7 +55,7 @@ export default function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="mt-24 bg-kohl px-5 text-limewash md:px-8">
+      <footer className="mt-24 bg-kohl print:hidden px-5 text-limewash md:px-8">
         <Relief className="-mx-5 md:-mx-8" />
         <div className="mx-auto flex max-w-[1200px] flex-col gap-6 py-10 md:flex-row md:items-end md:justify-between">
           <div>

@@ -4,6 +4,7 @@ import PublicLayout from "./components/layout/PublicLayout";
 import DeskLayout from "./components/layout/DeskLayout";
 import Ledger from "./pages/Ledger";
 import Zakat from "./pages/Zakat";
+import Statement from "./pages/Statement";
 import NotFound from "./pages/NotFound";
 import SignIn from "./pages/desk/SignIn";
 import Overview from "./pages/desk/Overview";
@@ -28,6 +29,7 @@ export default function App() {
         <Route element={<PublicLayout />}>
           <Route index element={<Ledger />} />
           <Route path="zakat" element={<Zakat />} />
+          <Route path="statement/:month" element={<Statement />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="desk/sign-in" element={<SignIn />} />
